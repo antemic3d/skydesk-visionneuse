@@ -1,0 +1,209 @@
+{
+  "$schema": "../../docs/config.schema.json",
+  "schema": "visionneuse-3d/1",
+  "modele": "../skydesk/skydesk.glb",
+  "theme": "../skydesk/theme.css",
+  "module": "../skydesk/skydesk.js",
+  "version": "2",
+  "marque": {
+    "nomEntreprise": "SKYDESK",
+    "nom": "Sky Desk",
+    "sousTitre": "Bureau modulaire pour figurinistes",
+    "titrePage": "SKYDESK · Sky Desk — Visionneuse 3D"
+  },
+  "reglagesAutorises": true,
+  "skydesk": {
+    "tiroirs": [
+      "TIR_BG1",
+      "TIR_BG2",
+      "TIR_BG3"
+    ],
+    "groupeCouleur": "tiroirs",
+    "libelleCouleur": "Tiroirs et présentoirs",
+    "couleurs": [
+      {
+        "id": "noir",
+        "nom": "Noir (d'origine)",
+        "couleur": null,
+        "apercu": "#141312"
+      },
+      {
+        "id": "vert",
+        "nom": "Vert orque",
+        "couleur": "#2e5214",
+        "apercu": "#3e6b1d"
+      },
+      {
+        "id": "rouge",
+        "nom": "Rouge sang",
+        "couleur": "#520404",
+        "apercu": "#7e0a0a"
+      },
+      {
+        "id": "blanc",
+        "nom": "Blanc",
+        "couleur": "#e6e8ea"
+      }
+    ],
+    "cameraEclate": "CAM_Eclate",
+    "dureeEclate": 2.2,
+    "margeEclate": 1.05,
+    "ombreSol": true,
+    "opaciteOmbre": 0.5,
+    "ambiances": {
+      "studio": {
+        "hdri": "hdri/Studio_neutre.hdr",
+        "fond": "radial-gradient(110% 85% at 50% 38%, #2b2b2d 0%, #18181a 52%, #0a0a0b 100%)"
+      },
+      "atelier": {
+        "hdri": "hdri/Atelier_chaud.hdr"
+      },
+      "donjon": {
+        "hdri": "hdri/Donjon_nocturne.hdr",
+        "fond": "radial-gradient(110% 85% at 50% 38%, #1b1f2a 0%, #0e1017 52%, #040507 100%)"
+      }
+    }
+  },
+  "vues": {
+    "ensemble": {
+      "libelle": "Vue d'ensemble",
+      "position": [
+        1.42,
+        1.68,
+        3.85
+      ],
+      "cible": [
+        0,
+        0.92,
+        0
+      ]
+    },
+    "face": {
+      "libelle": "Face",
+      "position": [
+        0,
+        1.05,
+        4.3
+      ],
+      "cible": [
+        0,
+        0.92,
+        0
+      ]
+    },
+    "tiroirs": {
+      "libelle": "Tiroirs",
+      "position": [
+        -1.55,
+        1.6,
+        2.6
+      ],
+      "cible": [
+        -0.25,
+        0.95,
+        0.1
+      ]
+    },
+    "plan": {
+      "libelle": "Plan de travail",
+      "position": [
+        0.75,
+        2.75,
+        2.2
+      ],
+      "cible": [
+        0,
+        0.85,
+        0
+      ]
+    }
+  },
+  "barreVues": [
+    "ensemble",
+    "face",
+    "tiroirs",
+    "plan"
+  ],
+  "vueInitiale": "ensemble",
+  "points": [],
+  "rendu": {
+    "toneMapping": "AgX",
+    "exposition": 1,
+    "saturation": 1,
+    "contraste": 1,
+    "luminosite": 1,
+    "nettete": 0,
+    "grain": 0,
+    "hdri": {
+      "nom": "studio",
+      "intensite": 1.2,
+      "rotation": 0,
+      "fond": "ciel",
+      "flou": 1
+    },
+    "lumieres": []
+  },
+  "varianteActive": "atelier",
+  "variantes": [
+    {
+      "id": "studio",
+      "nom": "Studio",
+      "rendu": {
+        "toneMapping": "AgX",
+        "exposition": 1,
+        "hdri": {
+          "nom": "studio",
+          "intensite": 1.0,
+          "rotation": 0,
+          "fond": "ciel",
+          "flou": 1
+        },
+        "lumieres": []
+      }
+    },
+    {
+      "id": "atelier",
+      "nom": "Atelier",
+      "rendu": {
+        "toneMapping": "AgX",
+        "exposition": 1,
+        "hdri": {
+          "nom": "studio",
+          "intensite": 1.2,
+          "rotation": 0,
+          "fond": "ciel",
+          "flou": 1
+        },
+        "lumieres": []
+      }
+    },
+    {
+      "id": "donjon",
+      "nom": "Donjon",
+      "rendu": {
+        "toneMapping": "AgX",
+        "exposition": 0.85,
+        "hdri": {
+          "nom": "studio",
+          "intensite": 1.6,
+          "rotation": 0,
+          "fond": "ciel",
+          "flou": 1
+        },
+        "lumieres": []
+      }
+    }
+  ],
+  "export": {
+    "modele": "skydesk.glb",
+    "theme": "theme.css",
+    "module": "skydesk.js",
+    "reglagesAutorises": false
+  },
+  "publication": {
+    "depot": "antemic3d/skydesk-visionneuse",
+    "branche": "main",
+    "client": "projets/skydesk/skydesk.json",
+    "edition": "projets/skydesk-edition-fb8b4b/skydesk.json"
+  }
+}

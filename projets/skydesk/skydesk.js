@@ -3,7 +3,7 @@
 //   - la couleur des tiroirs et présentoirs (palette de config.skydesk.couleurs ; null = couleur d'origine) ;
 //   - l'ouverture des tiroirs listés dans config.skydesk.tiroirs (bouton, ou clic sur un tiroir) ;
 //   - la vue éclatée du bureau (décalages « explode » posés dans le GLB par l'add-on v0.3) ;
-//   - les ambiances : HDRI propres au projet (config.skydesk.ambiances, par id de variante) ;
+//   - les ambiances : HDRI propres au projet (config.skydesk.ambiances, par id de variante ; chemins relatifs à ce module) ;
 //   - une ombre portée au sol.
 // API iframe (postMessage) : { type:'couleur', id } · { type:'tiroirs', valeur } · { type:'eclate', valeur } ;
 //   émet { source:'visionneuse', type:'skydesk', couleur, tiroirs, eclate }.
@@ -134,7 +134,7 @@ export async function demarrer(api) {
   const cacheHdri = new Map();
   async function hdri(fichier) {
     if (!cacheHdri.has(fichier)) {
-      cacheHdri.set(fichier, new HDRLoader().setDataType(THREE.HalfFloatType).loadAsync(relatif(fichier)).then((t) => {
+      cacheHdri.set(fichier, new HDRLoader().setDataType(THREE.HalfFloatType).loadAsync(new URL(fichier, import.meta.url).href).then((t) => {
         t.mapping = THREE.EquirectangularReflectionMapping;
         const env = pmrem.fromEquirectangular(t).texture;
         t.dispose();
@@ -149,7 +149,10 @@ export async function demarrer(api) {
     // fond de page propre à l'ambiance (dégradé CSS) ; sinon celui du thème
     const fond = document.querySelector('.scene');
     if (a.fond) fond.style.background = a.fond; else fond.style.removeProperty('background');
-    if (!a.hdri) return;
+    // HDRI du projet seulement si l'ambiance garde l'environnement « studio » du moteur :
+    // une autre HDRI choisie dans l'éditeur (#reglages) reste celle du moteur
+    const nomMoteur = config.variantes?.find((v) => v.id === id)?.rendu?.hdri?.nom ?? 'studio';
+    if (!a.hdri || nomMoteur !== 'studio') return;
     try { scene.environment = await hdri(a.hdri); } catch (e) { console.warn('[skydesk] HDRI', a.hdri, e); }
   }
   window.addEventListener('visionneuse:rendu', (e) => appliquerAmbiance(e.detail?.ambiance));
