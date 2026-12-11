@@ -1,0 +1,88 @@
+/* Thème SKYDESK — charte de la visionneuse Sky Desk : or sur obsidienne, titres Cinzel, texte Inter.
+   Variables du moteur, ajustements des éléments du moteur pour un fond sombre, puis le panneau du module skydesk.js. */
+@font-face { font-family: "Cinzel"; src: url(fonts/cinzel-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Cinzel"; src: url(fonts/cinzel-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(fonts/inter-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(fonts/inter-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(fonts/inter-latin-600-normal.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+
+:root {
+  --or: #c9a45c;
+  --or-clair: #ecd08f;
+  --or-voile: rgba(201, 164, 92, .28);
+  --titre: "Cinzel", "Trajan Pro", Georgia, serif;
+  --accent: #c9a45c;
+  --accent-texte: #15130f;
+  --encre: #efe7d6;
+  --encre-2: #a69c88;
+  --verre: rgba(16, 14, 12, .78);
+  --verre-fort: rgba(21, 19, 15, .94);
+  --liseré: rgba(201, 164, 92, .14);
+  --ombre: 0 18px 50px -14px rgba(0, 0, 0, .7), 0 2px 8px rgba(0, 0, 0, .4);
+  --police: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fond-scene: radial-gradient(110% 85% at 50% 38%, #26211a 0%, #15120e 52%, #090807 100%);
+  color-scheme: dark;
+}
+
+/* ---- éléments du moteur sur fond sombre ---- */
+.verre { border: 1px solid var(--or-voile); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
+.separateur { background: var(--or-voile); }
+.produit strong { font-family: var(--titre); font-weight: 700; font-size: 22px; letter-spacing: .16em; text-transform: uppercase; color: var(--or); }
+.produit span { font-size: 12.5px; color: var(--encre-2); letter-spacing: .02em; display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.produit span::before { content: ""; width: 24px; height: 1px; background: var(--or); opacity: .8; }
+.outil { color: var(--encre); }
+.outil:hover { background: rgba(255, 255, 255, .07); }
+.outil[aria-pressed="true"], .outil[aria-expanded="true"] { background: var(--or); color: var(--accent-texte); }
+.outil::after { background: rgba(10, 9, 8, .92); color: var(--encre); border: 1px solid var(--or-voile); }
+.trait-outils { background: var(--or-voile); }
+.vues { background: var(--verre-fort); }
+.vues button { color: var(--encre); }
+.vues button:hover { background: rgba(255, 255, 255, .07); }
+.aide-geste { color: var(--encre-2); }
+.chargement { background: radial-gradient(ellipse at 50% 45%, #1d1a15 0%, #0b0a09 70%); }
+.chargement::after { content: "Sky Desk"; order: -1; font-family: var(--titre); font-weight: 700; font-size: 26px; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--or); }
+.chargement .barre { background: rgba(201, 164, 92, .18); }
+:focus-visible { outline-color: var(--or-clair); }
+
+/* ---- panneau « Personnaliser » (skydesk.js), en haut à droite comme le panneau du tunnel CIPAM ---- */
+.sky-panneau { position: absolute; top: var(--marge); right: var(--marge); z-index: 5; width: 264px; border-radius: 18px;
+  padding: 15px 15px 14px; color: var(--encre); animation: entree .5s cubic-bezier(.2, .7, .3, 1) both .2s; }
+.sky-panneau h3 { margin: 0 0 12px; font-family: var(--titre); font-weight: 700; font-size: 13px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--or); }
+.sky-ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 11.5px; }
+.sky-libelle { color: var(--encre-2); }
+.sky-nom-couleur { font-weight: 600; color: var(--encre); white-space: nowrap; }
+.sky-pastilles { display: flex; gap: 10px; margin: 9px 0 14px; }
+.sky-pastille { width: 34px; height: 34px; border-radius: 50%; border: 0; padding: 0; background: var(--teinte);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 0 3px 8px -2px rgba(0, 0, 0, .6); transition: transform .2s, box-shadow .2s; }
+.sky-pastille:hover { transform: scale(1.08); }
+.sky-pastille[aria-checked="true"] { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 0 0 0 2px #15130f, 0 0 0 4px var(--or); }
+.sky-actions { display: grid; gap: 7px; }
+.sky-bouton { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; padding: 10px 14px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 600; letter-spacing: .01em; color: var(--encre); background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--or-voile); transition: background .2s, color .2s, border-color .2s; }
+.sky-bouton:hover { background: rgba(201, 164, 92, .12); border-color: rgba(201, 164, 92, .5); }
+.sky-bouton svg { width: 18px; height: 18px; flex: none; }
+.sky-bouton[aria-pressed="true"] { background: rgba(201, 164, 92, .16); border-color: var(--or); color: var(--or-clair); }
+.sky-bouton.sky-principal { color: #15130f; border-color: transparent; background: linear-gradient(180deg, var(--or-clair), var(--or));
+  box-shadow: 0 6px 18px -8px rgba(201, 164, 92, .7); }
+.sky-bouton.sky-principal:hover { background: linear-gradient(180deg, #f3dca3, #d3b06a); }
+.sky-bouton.sky-principal[aria-pressed="true"] { background: #15130f; color: var(--or-clair); border-color: var(--or); box-shadow: none; }
+.sky-bouton[hidden] { display: none; }
+
+/* outils du moteur : sous le panneau */
+.outils { top: calc(var(--marge) + 250px); transform: none; }
+
+@media (max-width: 760px) {
+  .produit strong { font-size: 17px; }
+  .sky-panneau { top: auto; bottom: var(--marge); right: var(--marge); left: var(--marge); width: auto; padding: 12px; }
+  .sky-panneau h3, .sky-ligne { display: none; }
+  .sky-pastilles { justify-content: center; margin: 0 0 10px; }
+  .sky-actions { grid-template-columns: 1fr 1fr; }
+  .sky-bouton { padding: 9px 8px; font-size: 12.5px; }
+  .outils { top: calc(var(--marge) + 44px); bottom: auto; }
+}
+
+/* pas d'outil Dimensions : le trait qui le séparait des autres outils disparaît */
+.outils .trait-outils { display: none; }
