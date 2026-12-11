@@ -2,7 +2,7 @@
 // Ajoute à l'interface du moteur :
 //   - la couleur des tiroirs et présentoirs (palette de config.skydesk.couleurs ; null = couleur d'origine) ;
 //   - l'ouverture des tiroirs listés dans config.skydesk.tiroirs (bouton, ou clic sur un tiroir) ;
-//   - la vue éclatée du bureau (décalages « explode » posés dans le GLB par l'add-on v0.3) ;
+//   - la vue éclatée du bureau : trajets en phases sans collision (config.skydesk.eclate), sinon décalages « explode » du GLB ;
 //   - les ambiances : HDRI propres au projet (config.skydesk.ambiances, par id de variante ; chemins relatifs à ce module) ;
 //   - une ombre portée au sol.
 // API iframe (postMessage) : { type:'couleur', id } · { type:'tiroirs', valeur } · { type:'eclate', valeur } ;
@@ -28,36 +28,55 @@ export async function demarrer(api) {
   // Pièces mobiles : tiroirs retenus (glissière) et toutes les pièces d'éclaté
   // -------------------------------------------------------------------------
   const tiroirsRetenus = new Set(C.tiroirs ?? []);
+  // Éclaté : trajets en phases (config.skydesk.eclate.trajets, positions cumulées dans le repère de la scène),
+  // sinon décalage en ligne droite posé dans le GLB (extras « explode »)
+  const TRAJETS = C.eclate?.trajets ?? {};
+  const PHASES = Math.max(1, +C.eclate?.phases || Math.max(1, ...Object.values(TRAJETS).map((t) => t.length)));
+  const versLocal = (node, v) => {   // vecteur monde → repère du parent (rotation et échelle)
+    const q = node.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
+    const s = node.parent.getWorldScale(new THREE.Vector3());
+    return new THREE.Vector3().fromArray(v).applyQuaternion(q).divide(s);
+  };
+  // pièces posées sur un meuble mais rattachées au bureau dans le GLB : elles suivent le meuble qui les porte
+  scene.updateMatrixWorld(true);
+  for (const [nom, porteur] of Object.entries(C.rattacher ?? {})) {
+    const o = parNom.get(nom), p = parNom.get(porteur);
+    if (o && p) p.attach(o); else console.warn(`[skydesk] rattacher : « ${nom} » ou « ${porteur} » absent du GLB`);
+  }
   const rigs = [];
   scene.updateMatrixWorld(true);
   for (const [nom, node] of parNom) {
     const ud = node.userData ?? {};
     const glisse = ud.movable && tiroirsRetenus.has(nom);
-    if (!glisse && !ud.explode) continue;
-    const r = { nom, node, base: node.position.clone(), axe: null, dist: 0, offset: null, delai: 0, ouv: 0, cible: 0 };
+    const trajet = TRAJETS[nom];
+    if (!glisse && !ud.explode && !trajet) continue;
+    const r = { nom, node, base: node.position.clone(), axe: null, dist: 0, offset: null, chemin: null, delai: 0, ouv: 0, cible: 0 };
     if (glisse) {
       r.axe = new THREE.Vector3().fromArray(ud.movable.axis).applyQuaternion(node.quaternion).normalize();
       r.dist = ud.movable.distance;
     }
-    if (ud.explode) {   // décalage exprimé dans le repère monde : ramené au repère du parent
-      const q = node.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
-      const s = node.parent.getWorldScale(new THREE.Vector3());
-      r.offset = new THREE.Vector3().fromArray(ud.explode.offset).applyQuaternion(q).divide(s);
-      r.delai = ud.explode.delay ?? 0;
-    }
+    if (trajet?.length) r.chemin = trajet.map((v) => versLocal(node, v));
+    else if (ud.explode) { r.offset = versLocal(node, ud.explode.offset); r.delai = ud.explode.delay ?? 0; }
     rigs.push(r);
   }
   for (const n of tiroirsRetenus) if (!rigs.some((r) => r.nom === n && r.axe)) console.warn(`[skydesk] tiroir « ${n} » absent ou sans glissière`);
+  for (const n of Object.keys(TRAJETS)) if (!parNom.has(n)) console.warn(`[skydesk] trajet d'éclaté : objet « ${n} » absent du GLB`);
   const tiroirs = rigs.filter((r) => r.axe);
   const eclate = { v: 0, cible: 0 };
   const progression = (r) => ease(clamp01(eclate.v * (1 + DECALAGE) - r.delai * DECALAGE));
+  const zero = new THREE.Vector3(), tmp = new THREE.Vector3();
+  function surChemin(r) {   // position sur le trajet : une phase après l'autre, adoucie au départ et à l'arrivée de chacune
+    const x = eclate.v * PHASES, k = Math.min(Math.floor(x), PHASES - 1), f = ease(clamp01(x - k));
+    const pt = (i) => (i < 0 ? zero : r.chemin[Math.min(i, r.chemin.length - 1)]);
+    return tmp.lerpVectors(pt(k - 1), pt(k), f);
+  }
   function poser(r) {
     r.node.position.copy(r.base);
     if (r.axe) r.node.position.addScaledVector(r.axe, r.dist * r.ouv);
-    if (r.offset) r.node.position.addScaledVector(r.offset, progression(r));
+    if (r.chemin) r.node.position.add(surChemin(r));
+    else if (r.offset) r.node.position.addScaledVector(r.offset, progression(r));
   }
 
-  // emprises : produit assemblé et produit éclaté (pour cadrer la vue éclatée et l'ombre)
   // emprises (pièces visibles, hors capteur d'ombre) : produit assemblé et produit éclaté
   function emprise() {
     scene.updateMatrixWorld(true);
@@ -187,7 +206,7 @@ export async function demarrer(api) {
   }
   document.querySelector('.scene').append(panneau);
   if (!tiroirs.length) panneau.querySelector('[data-action="tiroirs"]').hidden = true;
-  if (!rigs.some((r) => r.offset)) panneau.querySelector('[data-action="eclate"]').hidden = true;
+  if (!rigs.some((r) => r.offset || r.chemin)) panneau.querySelector('[data-action="eclate"]').hidden = true;
   const btnTiroirs = panneau.querySelector('[data-action="tiroirs"]');
   const btnEclate = panneau.querySelector('[data-action="eclate"]');
   btnTiroirs.addEventListener('click', () => { ouvrirTiroirs(!tiroirsOuverts()); emettre(); });
@@ -292,7 +311,7 @@ export async function demarrer(api) {
   api.surImage((dt) => {
     let bouge = false;
     if (eclate.v !== eclate.cible) {
-      const pas = dt / (DUREE_ECLATE * 0.85);
+      const pas = dt / DUREE_ECLATE;
       eclate.v = eclate.v < eclate.cible ? Math.min(eclate.v + pas, eclate.cible) : Math.max(eclate.v - pas, eclate.cible);
       bouge = true;
     }
@@ -332,5 +351,5 @@ export async function demarrer(api) {
   });
 
   choisirCouleur(couleurs[0].id, true);
-  window.skydesk = { choisirCouleur, ouvrirTiroirs, basculerEclate, eclate, tiroirs, rigs, boite, boiteEclatee };
+  window.skydesk = { choisirCouleur, ouvrirTiroirs, basculerEclate, eclate, tiroirs, rigs, boite, boiteEclatee, poser };
 }
