@@ -94,6 +94,10 @@ export async function demarrer(api) {
   eclate.v = 0; rigs.forEach(poser);
   scene.updateMatrixWorld(true);
 
+  // Ombres : par défaut, seul le soleil de l'ambiance (rendu.lumieres, réglable dans l'éditeur) projette l'ombre ;
+  // les lumières du GLB éclairent sans ombre (ombresGlb: true pour les rétablir)
+  if (C.ombresGlb !== true) for (const e of stage.lights?.values?.() ?? []) if (e.light) e.light.castShadow = false;
+
   // -------------------------------------------------------------------------
   // Ombre au sol (le moteur coupe l'ombre de contact : sol transparent qui reçoit les ombres)
   // -------------------------------------------------------------------------

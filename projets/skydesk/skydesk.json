@@ -4,7 +4,7 @@
   "modele": "skydesk.glb",
   "theme": "theme.css",
   "module": "skydesk.js",
-  "version": "3",
+  "version": "4",
   "marque": {
     "nomEntreprise": "SKYDESK",
     "nom": "Sky Desk",
@@ -672,7 +672,8 @@
           ]
         ]
       }
-    }
+    },
+    "ombresGlb": false
   },
   "vues": {
     "ensemble": {
@@ -795,7 +796,21 @@
       "flou": 1
     },
     "couleurFond": "#f4f2ec",
-    "lumieres": []
+    "lumieres": [
+      {
+        "id": "soleil",
+        "nom": "Soleil",
+        "type": "soleil",
+        "couleur": "#ffe2bd",
+        "intensite": 1.5,
+        "position": [
+          -1.6,
+          4.2,
+          2.6
+        ],
+        "ombre": true
+      }
+    ]
   },
   "varianteActive": "atelier",
   "variantes": [
@@ -812,7 +827,21 @@
           "fond": "ciel",
           "flou": 1
         },
-        "lumieres": []
+        "lumieres": [
+          {
+            "id": "soleil",
+            "nom": "Soleil",
+            "type": "soleil",
+            "couleur": "#ffffff",
+            "intensite": 1.4,
+            "position": [
+              -1.6,
+              4.2,
+              2.6
+            ],
+            "ombre": true
+          }
+        ]
       }
     },
     {
@@ -828,7 +857,21 @@
           "fond": "ciel",
           "flou": 1
         },
-        "lumieres": []
+        "lumieres": [
+          {
+            "id": "soleil",
+            "nom": "Soleil",
+            "type": "soleil",
+            "couleur": "#ffe2bd",
+            "intensite": 1.5,
+            "position": [
+              -1.6,
+              4.2,
+              2.6
+            ],
+            "ombre": true
+          }
+        ]
       }
     },
     {
@@ -844,7 +887,21 @@
           "fond": "ciel",
           "flou": 1
         },
-        "lumieres": []
+        "lumieres": [
+          {
+            "id": "soleil",
+            "nom": "Soleil",
+            "type": "soleil",
+            "couleur": "#b9c6ff",
+            "intensite": 0.9,
+            "position": [
+              -1.6,
+              4.2,
+              2.6
+            ],
+            "ombre": true
+          }
+        ]
       }
     }
   ]
