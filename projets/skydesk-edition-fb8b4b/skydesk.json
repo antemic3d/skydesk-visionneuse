@@ -134,6 +134,49 @@
     "luminosite": 1,
     "nettete": 0,
     "grain": 0,
+    "vigne": {
+      "opacite": 1
+    },
+    "points": {
+      "fond": "#ffffff",
+      "texte": "#000000",
+      "bordure": null,
+      "police": "Geist",
+      "taille": 13
+    },
+    "mesures": {
+      "epaisseur": 0.006,
+      "ecartementX": 0,
+      "ecartementY": 0,
+      "ecartementZ": 0,
+      "opaciteVigne": 0.12,
+      "couleur": "#1d1d1b",
+      "etiquetteFond": "#1d1d1b",
+      "etiquetteTexte": "#ffffff",
+      "etiquetteBordure": "#1d1d1b",
+      "etiquettePolice": "Geist",
+      "longueurX": 0,
+      "longueurY": 0,
+      "longueurZ": 0,
+      "largeurX": 0,
+      "largeurY": 0,
+      "largeurZ": 0,
+      "hauteurX": 0,
+      "hauteurY": 0,
+      "hauteurZ": 0,
+      "longueurEtiquetteX": 0,
+      "longueurEtiquetteY": 0,
+      "longueurEtiquetteZ": 0,
+      "largeurEtiquetteX": 0,
+      "largeurEtiquetteY": 0,
+      "largeurEtiquetteZ": 0,
+      "hauteurEtiquetteX": 0,
+      "hauteurEtiquetteY": 0,
+      "hauteurEtiquetteZ": 0,
+      "etiquetteTaille": 12.5
+    },
+    "mesuresDeploye": {},
+    "niveaux": {},
     "hdri": {
       "nom": "studio",
       "intensite": 1.2,
@@ -141,6 +184,7 @@
       "fond": "ciel",
       "flou": 1
     },
+    "couleurFond": "#f4f2ec",
     "lumieres": []
   },
   "varianteActive": "atelier",
@@ -153,7 +197,7 @@
         "exposition": 1,
         "hdri": {
           "nom": "studio",
-          "intensite": 1.0,
+          "intensite": 1,
           "rotation": 0,
           "fond": "ciel",
           "flou": 1
